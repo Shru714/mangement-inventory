@@ -95,6 +95,9 @@ const InventoryForm = ({ onSubmit, editingItem, onCancel }) => {
               <option value="Books">Books</option>
               <option value="Home & Garden">Home & Garden</option>
               <option value="Sports">Sports</option>
+              <option value="Automotive">Automotive</option>
+              <option value="Health & Beauty">Health & Beauty</option>
+              <option value="Office Supplies">Office Supplies</option>
               <option value="Other">Other</option>
             </select>
           </div>

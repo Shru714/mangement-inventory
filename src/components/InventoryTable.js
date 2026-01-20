@@ -89,6 +89,9 @@ const InventoryTable = ({ items, onEdit, onDelete }) => {
               <th onClick={() => handleSort('dateAdded')} style={{ cursor: 'pointer' }}>
                 Date Added {getSortIcon('dateAdded')}
               </th>
+              <th onClick={() => handleSort('lastUpdated')} style={{ cursor: 'pointer' }}>
+                Last Updated {getSortIcon('lastUpdated')}
+              </th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -108,6 +111,7 @@ const InventoryTable = ({ items, onEdit, onDelete }) => {
                 <td>{item.supplier || '-'}</td>
                 <td>{item.minStock}</td>
                 <td>{item.dateAdded}</td>
+                <td>{item.lastUpdated || item.dateAdded}</td>
                 <td>
                   <button 
                     className="btn btn-warning" 

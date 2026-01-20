@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import InventoryForm from './components/InventoryForm';
 import InventoryTable from './components/InventoryTable';
 import InventoryStats from './components/InventoryStats';
+import ExportData from './components/ExportData';
 
 function App() {
   const [items, setItems] = useState([]);
@@ -24,14 +25,19 @@ function App() {
     const newItem = {
       ...item,
       id: Date.now().toString(),
-      dateAdded: new Date().toLocaleDateString()
+      dateAdded: new Date().toLocaleDateString(),
+      lastUpdated: new Date().toLocaleDateString()
     };
     setItems([...items, newItem]);
   };
 
   const updateItem = (updatedItem) => {
+    const itemWithTimestamp = {
+      ...updatedItem,
+      lastUpdated: new Date().toLocaleDateString()
+    };
     setItems(items.map(item => 
-      item.id === updatedItem.id ? updatedItem : item
+      item.id === updatedItem.id ? itemWithTimestamp : item
     ));
     setEditingItem(null);
   };
@@ -64,6 +70,8 @@ function App() {
         editingItem={editingItem}
         onCancel={cancelEdit}
       />
+
+      <ExportData items={items} />
 
       <InventoryTable 
         items={items}
